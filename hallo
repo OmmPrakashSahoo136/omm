@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Builder for Blue Collar Professionals</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f7;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            width: 400px;
+        }
+        h1 {
+            text-align: center;
+            color: #007bff;
+        }
+        input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .output {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eef3fb;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body><div class="container">
+    <h1>AI Resume Builder</h1>
+    <form id="resumeForm">
+        <input type="text" id="name" placeholder="Full Name" required>
+        <input type="text" id="title" placeholder="Job Title (e.g. Plumber)" required>
+        <textarea id="experience" placeholder="Describe your work experience" required></textarea>
+        <input type="text" id="skills" placeholder="Skills (e.g. welding, driving)" required>
+        <button type="submit">Generate Resume</button>
+    </form>
+    <div class="output" id="output"></div>
+</div><script>
+    const form = document.getElementById('resumeForm');
+    const output = document.getElementById('output');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value;
+        const title = document.getElementById('title').value;
+        const experience = document.getElementById('experience').value;
+        const skills = document.getElementById('skills').value;
+
+        output.innerHTML = '<p>Generating resume with AI...</p>';
+
+        // Simulated AI generation (replace with API call)
+        setTimeout(() => {
+            output.innerHTML = `
+                <h3>Generated Resume</h3>
+                <p><strong>Name:</strong> ${name}</p>
+                <p><strong>Job Title:</strong> ${title}</p>
+                <p><strong>Experience:</strong> ${experience}</p>
+                <p><strong>Skills:</strong> ${skills}</p>
+                <p><strong>Summary:</strong> A dedicated ${title} with practical experience and hands-on expertise, ready to contribute effectively to any team.</p>
+            `;
+        }, 1500);
+    });
+</script></body>
+</html>
